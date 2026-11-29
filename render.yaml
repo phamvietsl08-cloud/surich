@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: little-k-lms
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        value: file:/app/data/dev.db
+      - key: UPLOAD_DIR
+        value: /app/data/uploads
+      - key: AUTH_SECRET
+        generateValue: true
+    disk:
+      name: little-k-data
+      mountPath: /app/data
+      sizeGB: 1

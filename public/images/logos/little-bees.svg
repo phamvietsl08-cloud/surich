@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="44" fill="url(#g)"/>
+  <circle cx="100" cy="94" r="68" fill="#ffffff" fill-opacity="0.94"/>
+  <circle cx="100" cy="94" r="59" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="9 6" stroke-opacity="0.75"/>
+  <text x="100" y="98" text-anchor="middle" dominant-baseline="central" font-size="64">🐝</text>
+  <rect x="34" y="160" width="132" height="24" rx="12" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="100" y="173" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="12" fill="#1e293b" letter-spacing="1">LITTLE BEES</text>
+</svg>

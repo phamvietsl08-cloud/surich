@@ -1,0 +1,106 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ClassroomApp {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  tagline     String   @default("Interactive AI-powered English learning portal")
+  logoPath    String   @default("/images/logos/little-bees.svg")
+  accentColor String   @default("#22c55e")
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  users   User[]
+  lessons Lesson[]
+}
+
+model User {
+  id           String        @id @default(cuid())
+  accountId    String        @unique
+  email        String?       @unique
+  displayName  String
+  passwordHash String
+  role         String        @default("STUDENT") // "STUDENT" | "ADMIN" | "SUPERADMIN"
+  appId        String?
+  app          ClassroomApp? @relation(fields: [appId], references: [id], onDelete: Cascade)
+  isActive     Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  progress UserProgress[]
+
+  @@index([appId, role])
+}
+
+model Lesson {
+  id          String       @id @default(cuid())
+  appId       String
+  app         ClassroomApp @relation(fields: [appId], references: [id], onDelete: Cascade)
+  title       String
+  subtitle    String       @default("")
+  icon        String       @default("/images/logos/little-bees.svg")
+  sortOrder   Int          @default(1)
+  isPublished Boolean      @default(true)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  words         Word[]
+  externalLinks ExternalLink[]
+  progress      UserProgress[]
+
+  @@index([appId, sortOrder])
+}
+
+model Word {
+  id        String   @id @default(cuid())
+  lessonId  String
+  lesson    Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  text      String
+  phonetic  String   @default("")
+  image     String
+  audioUrl  String?
+  sortOrder Int      @default(1)
+  createdAt DateTime @default(now())
+
+  @@index([lessonId, sortOrder])
+}
+
+model ExternalLink {
+  id        String   @id @default(cuid())
+  lessonId  String
+  lesson    Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  label     String   @default("")
+  url       String
+  sortOrder Int      @default(1)
+  createdAt DateTime @default(now())
+
+  @@index([lessonId, sortOrder])
+}
+
+model UserProgress {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lessonId     String
+  lesson       Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  learnIndex   Int      @default(0)
+  p2Stars      String   @default("{}")
+  p2Scores     String   @default("{}")
+  p3Score      Int      @default(0)
+  p3Correct    Int      @default(0)
+  p3Completed  Boolean  @default(false)
+  p4LinksCount Int      @default(0)
+  p4OpenedIds  String   @default("[]")
+  updatedAt    DateTime @updatedAt
+
+  @@unique([userId, lessonId])
+  @@index([userId])
+}

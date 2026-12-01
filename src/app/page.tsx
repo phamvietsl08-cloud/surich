@@ -10,7 +10,6 @@ import {
   ShieldCheck,
   HelpCircle,
   Loader2,
-  Sparkles,
 } from "lucide-react";
 import { useToast } from "@/components/ToastProvider";
 
@@ -47,11 +46,6 @@ export default function StudentLoginPage() {
       toast("Network error. Please try again.", "error");
       setLoading(false);
     }
-  }
-
-  function fillDemo() {
-    setAccount("demolittlek");
-    setPassword("123456");
   }
 
   return (
@@ -161,16 +155,6 @@ export default function StudentLoginPage() {
           </Link>
         </div>
       </div>
-
-      {/* Quick Demo Pill */}
-      <button
-        type="button"
-        onClick={fillDemo}
-        className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-white/95 text-xs font-semibold border border-white/20 transition-all"
-      >
-        <Sparkles className="w-3.5 h-3.5 text-amber-200" />
-        <span>Demo Student: demolittlek / 123456 (Click to fill)</span>
-      </button>
     </main>
   );
 }

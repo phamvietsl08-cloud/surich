@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { User, KeyRound, ArrowLeft, Loader2, Sparkles } from "lucide-react";
+import { User, KeyRound, ArrowLeft, Loader2 } from "lucide-react";
 import { useToast } from "@/components/ToastProvider";
 
 export default function AdminLoginPage() {
@@ -113,7 +113,7 @@ export default function AdminLoginPage() {
             </button>
           </form>
 
-          <div className="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between text-xs">
+          <div className="mt-6 pt-5 border-t border-slate-100 flex items-center justify-center text-xs">
             <Link
               href="/"
               className="inline-flex items-center gap-1.5 text-slate-500 hover:text-slate-800 font-semibold transition-colors"
@@ -121,17 +121,6 @@ export default function AdminLoginPage() {
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Student Sign In</span>
             </Link>
-            <button
-              type="button"
-              onClick={() => {
-                setAccount("teacher@littlebees.edu");
-                setPassword("admin123");
-              }}
-              className="inline-flex items-center gap-1 text-indigo-600 hover:text-indigo-700 font-semibold"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Fill Demo Teacher</span>
-            </button>
           </div>
         </div>
       </div>

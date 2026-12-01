@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Shield, Mail, KeyRound, ArrowLeft, Loader2, Sparkles } from "lucide-react";
+import { Mail, KeyRound, ArrowLeft, Loader2, Sparkles } from "lucide-react";
 import { useToast } from "@/components/ToastProvider";
 
 export default function SuperAdminLoginPage() {
@@ -50,10 +50,14 @@ export default function SuperAdminLoginPage() {
       <div className="w-full max-w-md rounded-3xl bg-white shadow-2xl overflow-hidden border border-slate-200/80">
         {/* Indigo Header */}
         <div className="bg-indigo-600 px-8 py-8 text-center">
-          <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-indigo-500/40 border border-indigo-400/40 flex items-center justify-center">
-            <Shield className="w-7 h-7 text-white" />
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-white p-1 shadow-lg ring-2 ring-indigo-300/60 flex items-center justify-center overflow-hidden">
+            <img
+              src="/images/logos/surich-english.jpg"
+              alt="Surich English"
+              className="w-full h-full object-contain rounded-full"
+            />
           </div>
-          <h1 className="text-2xl font-bold text-white">Super Admin Portal</h1>
+          <h1 className="text-2xl font-bold text-white">Surich English Super Admin</h1>
           <p className="text-sm text-indigo-100 mt-1">
             Authorized access only. Enter platform credentials.
           </p>

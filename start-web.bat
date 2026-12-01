@@ -1,9 +1,9 @@
 @echo off
-title Little K English LMS
+title Surich English LMS
 set "PATH=C:\Program Files\nodejs;%PATH%"
 cd /d "%~dp0"
 echo ==========================================
-echo   Dang khoi dong Little K English LMS...
+echo   Dang khoi dong Surich English LMS...
 echo   Truy cap: http://localhost:3000
 echo   (Giu cua so nay mo khi dang su dung)
 echo ==========================================

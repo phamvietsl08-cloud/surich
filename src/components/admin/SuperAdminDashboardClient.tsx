@@ -74,7 +74,7 @@ export function SuperAdminDashboardClient({
   const [appTagline, setAppTagline] = useState(
     "Interactive AI-powered English learning portal"
   );
-  const [appLogo, setAppLogo] = useState("/images/logos/little-bees.svg");
+  const [appLogo, setAppLogo] = useState("/images/logos/surich-english.jpg");
   const [savingApp, setSavingApp] = useState(false);
 
   // Create Admin Modal
@@ -239,12 +239,16 @@ export function SuperAdminDashboardClient({
       <header className="bg-indigo-600 text-white sticky top-0 z-30 shadow-md">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-500/50 border border-indigo-400/40 flex items-center justify-center">
-              <Shield className="w-5 h-5 text-white" />
+            <div className="w-10 h-10 rounded-full bg-white p-0.5 shadow flex items-center justify-center overflow-hidden">
+              <img
+                src="/images/logos/surich-english.jpg"
+                alt="Surich English"
+                className="w-full h-full object-contain rounded-full"
+              />
             </div>
             <div>
               <p className="text-[10px] font-bold uppercase tracking-widest text-indigo-200">
-                Little K Platform Control
+                Surich English Platform
               </p>
               <h1 className="text-base sm:text-lg font-extrabold">
                 Super Admin Dashboard

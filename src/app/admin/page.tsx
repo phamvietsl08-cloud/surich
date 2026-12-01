@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Lock, User, KeyRound, ArrowLeft, Loader2, Sparkles } from "lucide-react";
+import { User, KeyRound, ArrowLeft, Loader2, Sparkles } from "lucide-react";
 import { useToast } from "@/components/ToastProvider";
 
 export default function AdminLoginPage() {
@@ -46,10 +46,14 @@ export default function AdminLoginPage() {
       <div className="w-full max-w-md rounded-3xl bg-white shadow-2xl overflow-hidden border border-slate-200/80">
         {/* Dark Charcoal Header */}
         <div className="bg-slate-900 px-8 py-8 text-center">
-          <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center">
-            <Lock className="w-6 h-6 text-white" />
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-white p-1 shadow-lg ring-2 ring-slate-700 flex items-center justify-center overflow-hidden">
+            <img
+              src="/images/logos/surich-english.jpg"
+              alt="Surich English"
+              className="w-full h-full object-contain rounded-full"
+            />
           </div>
-          <h1 className="text-2xl font-bold text-white">Admin Gateway</h1>
+          <h1 className="text-2xl font-bold text-white">Surich English Admin</h1>
           <p className="text-sm text-slate-400 mt-1">
             Sign in to access your administrative dashboard
           </p>

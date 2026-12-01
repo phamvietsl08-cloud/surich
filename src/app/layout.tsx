@@ -3,8 +3,11 @@ import "./globals.css";
 import { ToastProvider } from "@/components/ToastProvider";
 
 export const metadata: Metadata = {
-  title: "Little K English Play",
-  description: "Interactive AI-powered English learning for preschoolers",
+  title: "Surich English",
+  description: "Surich English — Your Path to Success. Interactive AI-powered English learning portal",
+  icons: {
+    icon: "/images/logos/surich-english.jpg",
+  },
 };
 
 export default function RootLayout({

@@ -95,7 +95,7 @@ export function AdminDashboardClient({
   const [editingLessonId, setEditingLessonId] = useState<string | null>(null);
   const [lessonTitle, setLessonTitle] = useState("");
   const [lessonSubtitle, setLessonSubtitle] = useState("");
-  const [lessonIcon, setLessonIcon] = useState("/images/logos/little-bees.svg");
+  const [lessonIcon, setLessonIcon] = useState("/images/logos/surich-english.jpg");
   const [lessonSortOrder, setLessonSortOrder] = useState(1);
   const [lessonPublished, setLessonPublished] = useState(true);
   const [lessonWords, setLessonWords] = useState<WordForm[]>([]);
@@ -163,7 +163,7 @@ export function AdminDashboardClient({
     const nextOrder = (data?.lessons.length ?? 0) + 1;
     setLessonTitle(`Lesson ${nextOrder}`);
     setLessonSubtitle("");
-    setLessonIcon(data?.app?.logoPath || "/images/logos/little-bees.svg");
+    setLessonIcon(data?.app?.logoPath || "/images/logos/surich-english.jpg");
     setLessonSortOrder(nextOrder);
     setLessonPublished(true);
     setLessonWords([{ text: "", phonetic: "", image: "/images/words/apple.svg" }]);

@@ -12,7 +12,7 @@ model ClassroomApp {
   slug        String   @unique
   name        String
   tagline     String   @default("Interactive AI-powered English learning portal")
-  logoPath    String   @default("/images/logos/little-bees.svg")
+  logoPath    String   @default("/images/logos/surich-english.jpg")
   accentColor String   @default("#22c55e")
   isActive    Boolean  @default(true)
   createdAt   DateTime @default(now())

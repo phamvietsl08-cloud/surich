@@ -311,6 +311,11 @@ async function main() {
 
   const existingApps = await prisma.classroomApp.count();
   if (existingApps > 0) {
+    // Upgrade legacy default SVG logo to Surich English logo without touching custom uploads
+    await prisma.classroomApp.updateMany({
+      where: { logoPath: "/images/logos/little-bees.svg" },
+      data: { logoPath: "/images/logos/surich-english.jpg" },
+    });
     console.log("Database already initialized. Skipping starter seed.");
     return;
   }
@@ -324,8 +329,8 @@ async function main() {
     create: {
       slug: "little-bees",
       name: "Little Bees",
-      tagline: "Interactive AI-powered English learning portal",
-      logoPath: "/images/logos/little-bees.svg",
+      tagline: "Your Path to Success — Interactive AI-powered English learning portal",
+      logoPath: "/images/logos/surich-english.jpg",
       accentColor: "#22c55e",
     },
   });

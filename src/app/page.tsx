@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  Award,
   User,
   Lock,
   ArrowRight,
@@ -59,14 +58,18 @@ export default function StudentLoginPage() {
     <main className="min-h-screen flex flex-col items-center justify-center p-4 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500">
       {/* Brand Header */}
       <div className="text-center mb-7">
-        <div className="w-20 h-20 mx-auto mb-4 rounded-3xl bg-white/20 backdrop-blur-md border border-white/25 shadow-lg flex items-center justify-center">
-          <Award className="w-10 h-10 text-white" strokeWidth={2.2} />
+        <div className="w-24 h-24 mx-auto mb-4 rounded-full bg-white p-1.5 shadow-xl ring-4 ring-white/30 flex items-center justify-center overflow-hidden">
+          <img
+            src="/images/logos/surich-english.jpg"
+            alt="Surich English"
+            className="w-full h-full object-contain rounded-full"
+          />
         </div>
         <h1 className="text-4xl font-extrabold tracking-tight text-white drop-shadow-sm">
-          Little K English
+          Surich English
         </h1>
         <p className="text-white/90 text-base mt-1.5 font-normal">
-          Interactive AI-powered English learning portal
+          Your Path to Success — Interactive AI-powered English learning portal
         </p>
       </div>
 

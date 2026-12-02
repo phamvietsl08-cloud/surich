@@ -255,43 +255,30 @@ export function BasicPracticeTab({
               }
 
               return (
-                <div
+                <button
                   key={opt}
-                  className={`min-h-[72px] rounded-2xl border-2 flex items-center gap-2 pr-3 transition-all ${btnClass}`}
+                  type="button"
+                  onClick={() => {
+                    speakWord(opt);
+                    if (!checked) {
+                      setSelected(opt);
+                    }
+                  }}
+                  className={`min-h-[72px] px-5 py-4 rounded-2xl border-2 font-black uppercase tracking-wide text-lg flex items-center justify-between gap-3 transition-all active:scale-[0.98] cursor-pointer ${btnClass}`}
                 >
-                  <button
-                    type="button"
-                    disabled={checked}
-                    onClick={() => setSelected(opt)}
-                    className="flex-1 min-h-[68px] pl-5 py-4 text-left font-black uppercase tracking-wide text-lg flex items-center justify-between gap-2 active:scale-[0.99] disabled:cursor-default"
-                  >
-                    <span>{opt}</span>
-                    {checked && isRight && (
-                      <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" />
-                    )}
-                    {checked && isSelected && !isRight && (
-                      <XCircle className="w-6 h-6 text-rose-500 shrink-0" />
-                    )}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => speakWord(opt)}
-                    title={`Listen to ${opt}`}
-                    aria-label={`Listen to ${opt}`}
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all active:scale-95 ${
-                      checked && isRight
-                        ? "bg-emerald-100 hover:bg-emerald-200 text-emerald-700"
-                        : checked && isSelected && !isRight
-                          ? "bg-rose-100 hover:bg-rose-200 text-rose-600"
-                          : isSelected
-                            ? "bg-orange-100 hover:bg-orange-200 text-orange-700"
-                            : "bg-slate-100 hover:bg-orange-100 text-slate-600 hover:text-orange-600"
-                    }`}
-                  >
-                    <Volume2 className="w-5 h-5" />
-                  </button>
-                </div>
+                  <span className="text-left">{opt}</span>
+                  {checked && isRight ? (
+                    <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" />
+                  ) : checked && isSelected && !isRight ? (
+                    <XCircle className="w-6 h-6 text-rose-500 shrink-0" />
+                  ) : (
+                    <Volume2
+                      className={`w-5 h-5 shrink-0 transition-colors ${
+                        isSelected ? "text-orange-500" : "text-slate-400"
+                      }`}
+                    />
+                  )}
+                </button>
               );
             })}
           </div>

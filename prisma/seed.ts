@@ -277,36 +277,41 @@ const LITTLE_BEES_LESSONS: SeedLesson[] = [
 ];
 
 async function main() {
-  console.log("Generating crisp local SVG artwork...");
-  const logosDir = path.join(process.cwd(), "public", "images", "logos");
-  const wordsDir = path.join(process.cwd(), "public", "images", "words");
-  const iconsDir = path.join(process.cwd(), "public", "images", "lessons");
-  const uploadsDir = path.join(process.cwd(), "public", "uploads");
+  try {
+    const logosDir = path.join(process.cwd(), "public", "images", "logos");
+    const wordsDir = path.join(process.cwd(), "public", "images", "words");
+    const iconsDir = path.join(process.cwd(), "public", "images", "lessons");
 
-  for (const dir of [logosDir, wordsDir, iconsDir, uploadsDir]) {
-    fs.mkdirSync(dir, { recursive: true });
-  }
+    if (!fs.existsSync(path.join(wordsDir, "bird.svg"))) {
+      console.log("Generating crisp local SVG artwork...");
+      for (const dir of [logosDir, wordsDir, iconsDir]) {
+        fs.mkdirSync(dir, { recursive: true });
+      }
 
-  fs.writeFileSync(
-    path.join(logosDir, "little-bees.svg"),
-    createLogoSvg("LITTLE BEES", "🐝", "#38bdf8", "#6366f1")
-  );
-  fs.writeFileSync(
-    path.join(logosDir, "sunny-kids.svg"),
-    createLogoSvg("SUNNY KIDS", "☀️", "#f59e0b", "#f43f5e")
-  );
+      fs.writeFileSync(
+        path.join(logosDir, "little-bees.svg"),
+        createLogoSvg("LITTLE BEES", "🐝", "#38bdf8", "#6366f1")
+      );
+      fs.writeFileSync(
+        path.join(logosDir, "sunny-kids.svg"),
+        createLogoSvg("SUNNY KIDS", "☀️", "#f59e0b", "#f43f5e")
+      );
 
-  for (let i = 0; i < LITTLE_BEES_LESSONS.length; i++) {
-    const lesson = LITTLE_BEES_LESSONS[i];
-    const iconName = `lesson-${i + 1}.svg`;
-    fs.writeFileSync(
-      path.join(iconsDir, iconName),
-      createLogoSvg(`LESSON ${i + 1}`, lesson.iconEmoji, lesson.iconBg1, lesson.iconBg2)
-    );
-    for (const w of lesson.words) {
-      const wordFile = `${slugifyFile(w.text)}.svg`;
-      fs.writeFileSync(path.join(wordsDir, wordFile), createWordSvg(w));
+      for (let i = 0; i < LITTLE_BEES_LESSONS.length; i++) {
+        const lesson = LITTLE_BEES_LESSONS[i];
+        const iconName = `lesson-${i + 1}.svg`;
+        fs.writeFileSync(
+          path.join(iconsDir, iconName),
+          createLogoSvg(`LESSON ${i + 1}`, lesson.iconEmoji, lesson.iconBg1, lesson.iconBg2)
+        );
+        for (const w of lesson.words) {
+          const wordFile = `${slugifyFile(w.text)}.svg`;
+          fs.writeFileSync(path.join(wordsDir, wordFile), createWordSvg(w));
+        }
+      }
     }
+  } catch {
+    // Public directory may be read-only on serverless environments; static SVGs are already committed
   }
 
   const existingApps = await prisma.classroomApp.count();

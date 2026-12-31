@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -11,7 +11,7 @@ model ClassroomApp {
   id          String   @id @default(cuid())
   slug        String   @unique
   name        String
-  tagline     String   @default("Interactive AI-powered English learning portal")
+  tagline     String   @default("Your Path to Success — Interactive AI-powered English learning portal")
   logoPath    String   @default("/images/logos/surich-english.jpg")
   accentColor String   @default("#22c55e")
   isActive    Boolean  @default(true)
@@ -46,7 +46,7 @@ model Lesson {
   app         ClassroomApp @relation(fields: [appId], references: [id], onDelete: Cascade)
   title       String
   subtitle    String       @default("")
-  icon        String       @default("/images/logos/little-bees.svg")
+  icon        String       @default("/images/logos/surich-english.jpg")
   sortOrder   Int          @default(1)
   isPublished Boolean      @default(true)
   createdAt   DateTime     @default(now())
@@ -103,4 +103,12 @@ model UserProgress {
 
   @@unique([userId, lessonId])
   @@index([userId])
+}
+
+model MediaAsset {
+  id        String   @id @default(cuid())
+  filename  String   @unique
+  mimeType  String
+  data      Bytes
+  createdAt DateTime @default(now())
 }

@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
 import crypto from "crypto";
 import { getSession } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
 
 const ALLOWED_TYPES = new Set([
   "image/png",
@@ -33,9 +32,9 @@ export async function POST(request: Request) {
       );
     }
 
-    if (file.size > 5 * 1024 * 1024) {
+    if (file.size > 4 * 1024 * 1024) {
       return NextResponse.json(
-        { error: "Image must be smaller than 5MB." },
+        { error: "Image must be smaller than 4MB." },
         { status: 400 }
       );
     }
@@ -49,16 +48,18 @@ export async function POST(request: Request) {
     };
 
     const ext = extMap[file.type] || ".png";
-    const fileName = `${Date.now()}-${crypto.randomBytes(6).toString("hex")}${ext}`;
-    const uploadsDir = process.env.UPLOAD_DIR
-      ? path.resolve(process.env.UPLOAD_DIR)
-      : path.join(process.cwd(), "public", "uploads");
-    fs.mkdirSync(uploadsDir, { recursive: true });
+    const filename = `${Date.now()}-${crypto.randomBytes(6).toString("hex")}${ext}`;
+    const bytes = new Uint8Array(await file.arrayBuffer());
 
-    const buffer = Buffer.from(await file.arrayBuffer());
-    fs.writeFileSync(path.join(uploadsDir, fileName), buffer);
+    await prisma.mediaAsset.create({
+      data: {
+        filename,
+        mimeType: file.type,
+        data: bytes,
+      },
+    });
 
-    return NextResponse.json({ url: `/api/uploads/${fileName}` });
+    return NextResponse.json({ url: `/api/uploads/${filename}` });
   } catch (err) {
     console.error("Upload error:", err);
     return NextResponse.json({ error: "Upload failed." }, { status: 500 });

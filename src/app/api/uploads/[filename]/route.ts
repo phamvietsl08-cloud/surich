@@ -1,21 +1,6 @@
 import { NextResponse } from "next/server";
-import fs from "fs";
 import path from "path";
-
-function getUploadDir(): string {
-  return process.env.UPLOAD_DIR
-    ? path.resolve(process.env.UPLOAD_DIR)
-    : path.join(process.cwd(), "public", "uploads");
-}
-
-const MIME_BY_EXT: Record<string, string> = {
-  ".png": "image/png",
-  ".jpg": "image/jpeg",
-  ".jpeg": "image/jpeg",
-  ".webp": "image/webp",
-  ".gif": "image/gif",
-  ".svg": "image/svg+xml",
-};
+import { prisma } from "@/lib/prisma";
 
 export async function GET(
   _request: Request,
@@ -28,19 +13,19 @@ export async function GET(
     return NextResponse.json({ error: "Invalid filename" }, { status: 400 });
   }
 
-  const filePath = path.join(getUploadDir(), safeName);
-  if (!fs.existsSync(filePath)) {
+  const asset = await prisma.mediaAsset.findUnique({
+    where: { filename: safeName },
+    select: { mimeType: true, data: true },
+  });
+
+  if (!asset) {
     return NextResponse.json({ error: "File not found" }, { status: 404 });
   }
 
-  const ext = path.extname(safeName).toLowerCase();
-  const contentType = MIME_BY_EXT[ext] || "application/octet-stream";
-  const buffer = fs.readFileSync(filePath);
-
-  return new NextResponse(buffer, {
+  return new NextResponse(Buffer.from(asset.data), {
     status: 200,
     headers: {
-      "Content-Type": contentType,
+      "Content-Type": asset.mimeType,
       "Cache-Control": "public, max-age=31536000, immutable",
     },
   });
